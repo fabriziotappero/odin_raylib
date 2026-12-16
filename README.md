@@ -79,6 +79,47 @@ writes the program's variables directly, e.g.
 always in sync with the data, at the cost of redrawing everything every
 frame and positioning widgets by hand.
 
+## Branch `shaders-opengl`: drawing the waves with an OpenGL shader
+
+On `main`, the CPU computes every dot of the waves itself (a `sin` plus a
+random noise value) and calls `DrawRectangleV` once per dot. With 20 waves
+of 100,000 dots that is 2 million calls per frame, and the UI drops to
+about 4 FPS.
+
+The [`shaders-opengl`](https://github.com/fabriziotappero/odin_raylib/tree/shaders-opengl) branch moves that work to
+the GPU, and plots 20 waves of 100,000 dots each (2 million dots per frame). Once per frame, the CPU passes a few values to an OpenGL vertex
+shader (frequency, amplitude, noise, phase, wave colors) and makes a single
+`glDrawArrays(GL_POINTS, ...)` call for all the dots. The shader then
+computes the position of every dot in parallel on the GPU, from the dot's
+index alone, with the same formula as the CPU version. The CPU's share of
+the plot becomes almost nothing, and the UI keeps running at 60 Hz:
+
+| Dots per frame | CPU per dot (`main`) | GPU shader (`shaders-opengl`) |
+|---|---|---|
+| 20 × 1,000 | 2.7 ms per frame | 0.8 ms per frame |
+| 20 × 100,000 | 279 ms per frame (~4 FPS) | 20–29 ms per frame |
+
+(Measured with vsync off on an Intel i7-1370P with Iris Xe graphics.)
+
+![The UI with 20 × 100,000 dots drawn by the GPU shader at 60 FPS](img/main_ui_opengl.png)
+
+On that branch, `DRAW_WAVES_ON_GPU` in `main.odin` switches between the two
+versions and `POINTS_PER_WAVE` sets the number of dots per wave. Far beyond 100,000
+dots per wave the GPU becomes the limit, because thousands of dots land on
+the same few pixels of each column.
+
+In a real application it would make much more sense not to plot this much
+data at 60 Hz in the first place:
+
+- **Plot less often.** The rest of the UI can keep running at 60 Hz while
+  the plot is only redrawn when its data changes, or at a lower rate, and
+  otherwise reused from a cached texture (the same idea as Blink's cache).
+- **Use a min/max algorithm.** A 500-pixel-wide plot can't show more than
+  500 columns, so for each pixel column keep only the lowest and highest
+  value of the samples that fall in it, and draw one vertical line between
+  them. The result looks the same, but the drawing cost depends on the number
+  of pixels instead of the number of samples.
+
 ## Building and running
 
 Requirements: Windows 10 or later. Visual Studio is **not** needed.
