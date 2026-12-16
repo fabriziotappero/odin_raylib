@@ -55,6 +55,8 @@ NUM_WORKERS :: 10
 // stay busy.
 JOB_ITERATIONS :: 300_000_000
 NUM_WAVES :: 20
+// Dots drawn per wave each frame, spread evenly across the canvas width.
+POINTS_PER_WAVE :: 1_000
 // Wave phase speed in radians/second. Above roughly pi * FPS the motion
 // aliases and the waves appear to run backwards.
 WAVE_SPEED :: 240.0
@@ -499,7 +501,9 @@ canvas_ui :: proc(a: ^App, r: rl.Rectangle) {
 
 		w_freq := a.freq * (1 + f32(w) * 0.03)
 		w_phase := a.phase + f32(w) * (TAU / NUM_WAVES)
-		for px: f32 = 0; px <= canvas.width; px += 1 { 	// one dot per sample (pixel)
+		step := canvas.width / (POINTS_PER_WAVE - 1)
+		for i in 0 ..< POINTS_PER_WAVE {
+			px := f32(i) * step
 			py := f32(sin(f64(px * 0.05 * w_freq + w_phase))) * row_amp + (rand.float32() * 2 - 1) * noise_amp
 			// Clamp so noisy peaks don't bleed into neighboring rows.
 			py = mid_y + clamp(py, -row_half, row_half)
