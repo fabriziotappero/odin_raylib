@@ -5,12 +5,11 @@ smooth and responsive while ten CPU-heavy tasks run in parallel in the
 background. It was written to experiment with
 [immediate-mode UI](#immediate-mode-ui).
 
-![Screenshot of the app: controls and execution monitor on the left, 20 animated sine waves on the right](main_ui.png)
+![The app running 10 heavy jobs: worker boxes turn orange while the UI stays at 60 FPS, then turn grey as each job finishes](main_ui.gif)
 
 It is written in [Odin](https://odin-lang.org/) and uses
 [raylib](https://www.raylib.com/) for drawing and
-[raygui](https://github.com/raysan5/raygui) for the sliders and button. It is
-a port of an equivalent Go + raylib program.
+[raygui](https://github.com/raysan5/raygui) for the sliders and button.
 
 ## What you see
 
@@ -56,6 +55,11 @@ Job duration depends on the machine. On a laptop it can vary a lot between
 runs because of power settings and fast/efficient CPU cores. Change
 `JOB_ITERATIONS` in `main.odin` to make jobs shorter or longer.
 
+CPU usage per logical processor before, during and after one run of the 10
+jobs (Intel i7-1370P: 6 P-cores with 2 threads each, 8 E-cores):
+
+![CPU usage per logical processor over time, before, during and after the 10 jobs](cpu_usage.png)
+
 ## Immediate-mode UI
 
 The interface is an *immediate-mode* UI: instead of creating widget objects
@@ -90,7 +94,7 @@ tools such as `objdump` and `gdb`.
 ### 2. Build and run
 
 ```bat
-build.bat    :: builds bin\hello_world.exe and copies the DLLs next to it
+build.bat    :: builds bin\odin_raylib.exe and copies the DLLs next to it
 run.bat      :: builds, then starts the program
 ```
 
@@ -105,7 +109,7 @@ To give the program to someone else, copy the whole `bin\` folder: the
 | `build.bat`, `run.bat` | Build and run scripts |
 | `libs\` | Files needed for building: Windows import libraries (`.lib`, taken from MinGW) and the three DLLs that get copied to `bin\` |
 | `bin\` | Build output: the program and its DLLs |
-| `main_ui.png` | The screenshot above |
+| `main_ui.gif` | The animation above |
 
 ### Why no Visual Studio?
 
