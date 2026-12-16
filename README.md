@@ -1,8 +1,17 @@
-# Bare-Metal Odin and Immediate GUI in raylib
+# Bare-Metal Odin and Immediate GUI in Raylib
 
-A small Windows desktop app that shows a GPU-rendered user interface staying
-smooth and responsive while ten CPU-heavy tasks run in parallel in the
-background. It was written to experiment with
+Recently I watched a great presentation on the architecture of the Blink
+Video Editor. One of its interesting aspects is the use of a GPU-based
+immediate-mode UI combined with a hash cache system: the UI is repainted over
+and over at 60 Hz, and the cache prevents repainting when nothing has
+changed. This approach, similar to the UI inside a game engine, can offer
+great advantages over traditional GUI libraries.
+
+Blink is also written in Odin, a C-like programming language.
+
+This repo contains a small Windows desktop app that shows a GPU-rendered user
+interface staying smooth and responsive while ten CPU-heavy tasks run in
+parallel in the background. It was written to experiment with
 [immediate-mode UI](#immediate-mode-ui).
 
 ![The app running 10 heavy jobs: worker boxes turn orange while the UI stays at 60 FPS, then turn grey as each job finishes](img/main_ui.gif)
