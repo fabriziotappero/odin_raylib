@@ -5,7 +5,7 @@ smooth and responsive while ten CPU-heavy tasks run in parallel in the
 background. It was written to experiment with
 [immediate-mode UI](#immediate-mode-ui).
 
-![The app running 10 heavy jobs: worker boxes turn orange while the UI stays at 60 FPS, then turn grey as each job finishes](main_ui.gif)
+![The app running 10 heavy jobs: worker boxes turn orange while the UI stays at 60 FPS, then turn grey as each job finishes](img/main_ui.gif)
 
 It is written in [Odin](https://odin-lang.org/) and uses
 [raylib](https://www.raylib.com/) for drawing and
@@ -58,7 +58,7 @@ runs because of power settings and fast/efficient CPU cores. Change
 CPU usage per logical processor before, during and after one run of the 10
 jobs (Intel i7-1370P: 6 P-cores with 2 threads each, 8 E-cores):
 
-![CPU usage per logical processor over time, before, during and after the 10 jobs](cpu_usage.png)
+![CPU usage per logical processor over time, before, during and after the 10 jobs](img/cpu_usage.png)
 
 ## Immediate-mode UI
 
@@ -109,7 +109,7 @@ To give the program to someone else, copy the whole `bin\` folder: the
 | `build.bat`, `run.bat` | Build and run scripts |
 | `libs\` | Files needed for building: Windows import libraries (`.lib`, taken from MinGW) and the three DLLs that get copied to `bin\` |
 | `bin\` | Build output: the program and its DLLs |
-| `main_ui.gif` | The animation above |
+| `img\` | Images used in this README |
 
 ### Why no Visual Studio?
 
