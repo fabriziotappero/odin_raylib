@@ -151,6 +151,17 @@ run.bat      :: builds, then starts the program
 To give the program to someone else, copy the whole `bin\` folder: the
 `.exe` needs `raylib.dll`, `raygui.dll` and `vcruntime140.dll` next to it.
 
+The whole app is tiny: about 2.3 MB in total, and **the program itself is
+only about 300 KB**.
+
+| File in `bin\` | Size |
+|---|---|
+| `raylib_odin.exe` (the program) | 308 KB |
+| `raylib.dll` | 1,770 KB |
+| `vcruntime140.dll` | 172 KB |
+| `raygui.dll` | 100 KB |
+| **Total** | **2,350 KB (2.3 MB)** |
+
 ## Project layout
 
 | Path | Contents |
